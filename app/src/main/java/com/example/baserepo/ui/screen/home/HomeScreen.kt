@@ -21,41 +21,43 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.baserepo.data.remote.model.UserResponse
 import com.example.baserepo.ui.components.emptyView
-import com.example.baserepo.ui.components.ErrorView
 import com.example.baserepo.ui.components.LoadingIndicator
 import com.example.baserepo.ui.viewmodel.MainViewModel
-import com.example.baserepo.util.Resource
 
 @Composable
 fun HomeScreen(
     onNavigateToDetail: (Int) -> Unit,
     viewModel: MainViewModel = hiltViewModel()
 ) {
-    val usersState by viewModel.usersState.collectAsState()
+    val state by viewModel.uiState.collectAsState()
 
-    when (usersState) {
-        is Resource.Loading -> {
-            LoadingIndicator()
-        }
+    if (state.users.isEmpty() && state.isRefreshing) {
+        LoadingIndicator()
+        return
+    }
 
-        is Resource.Success -> {
-            val users = (usersState as Resource.Success).data
-            if (users.isNullOrEmpty()) {
-                emptyView(message = "No users found")
-            } else {
-                UsersList(
-                    users = users,
-                    onUserClick = onNavigateToDetail
-                )
-            }
-        }
+    if (state.users.isEmpty()) {
+        emptyView(message = "No users found")
+        return
+    }
 
-        is Resource.Error -> {
-            ErrorView(
-                message = (usersState as Resource.Error).message ?: "Unknown error",
-                onRetry = { viewModel.refreshUsers() }
+    Column(modifier = Modifier.fillMaxSize()) {
+
+        if (state.message != null) {
+            Text(
+                text = state.message!!,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.bodyMedium
             )
         }
+
+        UsersList(
+            users = state.users,
+            onUserClick = onNavigateToDetail
+        )
     }
 }
 
@@ -67,7 +69,7 @@ fun UsersList(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(users) { user ->

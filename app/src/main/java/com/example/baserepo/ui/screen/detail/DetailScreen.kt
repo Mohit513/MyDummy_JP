@@ -38,13 +38,8 @@ fun DetailScreen(
     onNavigateBack: () -> Unit,
     viewModel: MainViewModel = hiltViewModel()
 ) {
-    val localUsers by viewModel.localUsersState.collectAsState()
-
-    LaunchedEffect(Unit) {
-        viewModel.getUsersFromDatabase()
-    }
-
-    val user = localUsers.find { it.id == userId }
+    val state by viewModel.uiState.collectAsState()
+    val user = state.users.find { it.id == userId }
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 

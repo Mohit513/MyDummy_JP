@@ -2,13 +2,15 @@ package com.example.baserepo.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.baserepo.data.remote.model.UserResponse
+import com.example.baserepo.ui.screen.home.HomeUiState
 import com.example.baserepo.data.repository.MainRepository
-import com.example.baserepo.util.Resource
+import com.example.baserepo.util.ApiResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -17,41 +19,34 @@ class MainViewModel @Inject constructor(
     private val repository: MainRepository
 ) : ViewModel() {
 
-    private val _usersState = MutableStateFlow<Resource<List<UserResponse>>>(Resource.Loading())
-    val usersState: StateFlow<Resource<List<UserResponse>>> = _usersState.asStateFlow()
+    private val refreshState = MutableStateFlow<ApiResult<Unit>>(ApiResult.Success(Unit))
 
-    private val _localUsersState = MutableStateFlow<List<UserResponse>>(emptyList())
-    val localUsersState: StateFlow<List<UserResponse>> = _localUsersState.asStateFlow()
+    private val usersFlow = repository.observeUsers()
+
+    val uiState: StateFlow<HomeUiState> = combine(usersFlow, refreshState) { users, refresh ->
+        HomeUiState(
+            users = users,
+            isRefreshing = refresh is ApiResult.Loading,
+            message = when (refresh) {
+                is ApiResult.NoInternet -> "No internet (showing saved data)"
+                is ApiResult.HttpError -> refresh.message
+                is ApiResult.Failure -> refresh.throwable.localizedMessage ?: "Something went wrong"
+                else -> null
+            }
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
+
+    fun refresh() {
+        viewModelScope.launch {
+            repository.refreshUsers().collect { refreshState.value = it }
+        }
+    }
+
+    fun clearMessage() {
+        refreshState.value = ApiResult.Success(Unit)
+    }
 
     init {
-        fetchUsers()
-    }
-
-    fun fetchUsers() {
-        viewModelScope.launch {
-            repository.getUsers().collect { resource ->
-                _usersState.value = resource
-            }
-        }
-    }
-
-    fun getUsersFromDatabase() {
-        viewModelScope.launch {
-            repository.getUsersFromDb().collect { users ->
-                _localUsersState.value = users
-            }
-        }
-    }
-
-    fun clearUsers() {
-        viewModelScope.launch {
-            repository.clearUsers()
-            _localUsersState.value = emptyList()
-        }
-    }
-
-    fun refreshUsers() {
-        _usersState.value = Resource.Loading()
-        fetchUsers()
+        refresh()
     }
 }
