@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.example.baserepo.ui.screen.cards.MyCommonCard
+import com.example.baserepo.ui.theme.BaseRepoTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -12,7 +14,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
        // enableEdgeToEdge()
         setContent {
-            Myapp()
+//            Myapp()
+            BaseRepoTheme {
+                MyCommonCard()
+            }
         }
     }
 }
