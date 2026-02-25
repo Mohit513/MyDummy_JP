@@ -2,26 +2,25 @@ package com.example.baserepo.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val PrimaryBlue   = Color(0xFF4A90E2)      // friendly, trustworthy blue (main primary)
+val PrimaryBlueDark = Color(0xFF2A6BBF)    // darker variant for pressed states / dark mode
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val TealAccent    = Color(0xFF26A69A)      // fresh, healing teal accent (success, urgent, date picker)
+val GreenSuccess  = Color(0xFF4CAF50)      // classic success green
+val RedError      = Color(0xFFE53935)      // softer but visible error red
 
-// Custom colors
-val PrimaryColor = Color(0xFF6200EE)
-val PrimaryVariant = Color(0xFF3700B3)
-val SecondaryColor = Color(0xFF03DAC6)
-val BackgroundLight = Color(0xFFFFFFFF)
-val BackgroundDark = Color(0xFF121212)
-val SurfaceLight = Color(0xFFF5F5F5)
-val SurfaceDark = Color(0xFF1E1E1E)
-val ErrorColor = Color(0xFFB00020)
-val SuccessColor = Color(0xFF4CAF50)
+val BackgroundLight = Color(0xFFFAFCFF)    // very light blue-white tint → feels cleaner than #FFFFFF
+val SurfaceLight    = Color(0xFFF5F9FF)    // subtle surface elevation
+val BackgroundDark  = Color(0xFF0D1117)    // deep modern dark (github-like)
+val SurfaceDark     = Color(0xFF161B22)
 
-//dynamic color
+val OnPrimary       = Color.White
+val OnSurfaceLight  = Color(0xFF1A202C)    // dark gray-blue for light mode text
+val OnSurfaceDark   = Color(0xFFE2E8F0)    // light gray-blue for dark mode text
+
+val ErrorColor      = RedError
+val SuccessColor    = GreenSuccess
+
 
 val DoveGray = Color(0xFF616161)
 val Silver = Color(0xFFC9C9C9)
@@ -46,3 +45,7 @@ val SilverShell = Color(0xFFBDBDBD)
 val Geyser = Color(0xFFE0E0E0)
 val Jaguar = Color(0xFF767676)
 val Alto_5 = Color(0xFFE0E0E0)
+val MineShaft_5 = Color(0xFF242424)
+val hotSinnamon = Color(0xFFD56B1B)
+val persianRed = Color(0xFFD32F2F)
+val DustyGray = Color(0xFF999999)

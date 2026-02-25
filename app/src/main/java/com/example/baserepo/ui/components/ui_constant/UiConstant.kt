@@ -8,6 +8,7 @@ object Dimens {
     // Padding / Margin
     val paddingExtraSmall = 4.dp
     val paddingSmall = 8.dp
+    val paddingSmallFit = 12.dp
     val paddingMedium = 16.dp
     val paddingLarge = 24.dp
     val paddingExtraLarge = 32.dp
@@ -29,6 +30,8 @@ object Elevation {
 }
 
 object TextSize {
+    val small_x = 8.sp
+    val small = 10.sp
     val caption = 12.sp
     val bodySmall = 14.sp
     val body = 16.sp

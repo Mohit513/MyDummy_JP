@@ -23,3 +23,4 @@ interface UserDao {
     @Query(DbConstants.Users.Sql.DELETE_ALL_USERS)
     suspend fun deleteAllUsers()
 }
+

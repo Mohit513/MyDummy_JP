@@ -10,3 +10,13 @@ data class UserEntity(
     val name: String,
     val email: String
 )
+
+@Entity(tableName = "booking_req")
+data class BookingReq(
+    val id: Int = 0,
+    val patientName: String,
+    val purpose : String,
+    val preferredDate : String,
+    val isUrgent: Boolean,
+    val createdAt: Long = System.currentTimeMillis()
+)

@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.baserepo"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.baserepo"
@@ -116,4 +116,11 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)
+
+    implementation("io.github.gsrathoreniks:scratchify:1.0.0-alpha2")
+    implementation("com.github.JaberAhamed:CardScratch:1.0")
+    implementation("io.coil-kt:coil-svg:2.7.0")
+    implementation("androidx.compose.material:material:1.10.2")
+
+
 }

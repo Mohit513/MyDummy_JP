@@ -27,7 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.baserepo.ui.theme.Alto
 import com.example.baserepo.ui.theme.DoveGray
-import com.example.baserepo.ui.theme.PrimaryColor
+import com.example.baserepo.ui.theme.PrimaryBlue
 import com.example.baserepo.ui.theme.TextStyles
 
 
@@ -71,7 +71,7 @@ fun OtpBoxes(
                                 .background(color = Color.White)
                                 .border(
                                     width = 1.dp,
-                                    color = if (isCurrent) PrimaryColor
+                                    color = if (isCurrent) PrimaryBlue
                                     else Alto,
                                     shape = RoundedCornerShape(10.dp)
                                 ),
@@ -81,7 +81,7 @@ fun OtpBoxes(
                                 text = ch ?: "0",
                                 style = TextStyles.InterMediumXL,
                                 textAlign = TextAlign.Center,
-                                color = if (isCurrent) PrimaryColor
+                                color = if (isCurrent) PrimaryBlue
                                 else if (ch == null) Color.LightGray else Color.Black
                             )
                         }

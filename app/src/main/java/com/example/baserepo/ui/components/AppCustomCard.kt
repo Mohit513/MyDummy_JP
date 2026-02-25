@@ -20,13 +20,16 @@ fun AppCustomCard(
     padding: Dp = 16.dp,
     cornerRadius: Dp = 12.dp,
     elevation: Dp = 1.dp,
+    cardColor: Color = Color.White,
     content: @Composable ColumnScope.() -> Unit,
-) {
+    ) {
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(cornerRadius),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation),
-        colors = CardDefaults.cardColors(Color.White)
+        colors = CardDefaults.cardColors(
+            containerColor = cardColor
+        )
     ) {
         Column(
             modifier = Modifier

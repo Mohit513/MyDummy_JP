@@ -17,45 +17,55 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    onPrimary = Color.White,
+    primary = PrimaryBlueDark,
+    onPrimary = OnPrimary,
 
-    secondary = PurpleGrey80,
+    secondary = TealAccent.copy(alpha = 0.9f),
     onSecondary = Color.White,
 
-    tertiary = Pink80,
-    onTertiary = Color.White,
+    tertiary = Color(0xFF90CAF9),
+    onTertiary = Color(0xFF0D1117),
 
     background = BackgroundDark,
-    onBackground = Color(0xFF1C1B1F),
+    onBackground = OnSurfaceDark,
 
     surface = SurfaceDark,
-    onSurface = Color(0xFF1C1B1F),
+    onSurface = OnSurfaceDark,
+    surfaceVariant = Color(0xFF1E293B),
+    onSurfaceVariant = Color(0xFFB0BEC5),
 
-    error = ErrorColor
+    error = ErrorColor,
+    onError = Color.White,
+
+    outline = Color(0xFF455A64),
+    inverseOnSurface = Color(0xFF263238),
+    inverseSurface = Color(0xFFCFD8DC),
 )
-
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    onPrimary = Color.White,
+    primary = PrimaryBlue,
+    onPrimary = OnPrimary,
 
-    secondary = PurpleGrey40,
+    secondary = TealAccent,
     onSecondary = Color.White,
 
-    tertiary = Pink40,
+    tertiary = Color(0xFF7C9EF5),
     onTertiary = Color.White,
 
     background = BackgroundLight,
-    onBackground = Color(0xFF1C1B1F),
+    onBackground = OnSurfaceLight,
 
     surface = SurfaceLight,
-    onSurface = Color(0xFF1C1B1F),
+    onSurface = OnSurfaceLight,
+    surfaceVariant = Color(0xFFE3F2FD),
+    onSurfaceVariant = Color(0xFF546E7A),
 
     error = ErrorColor,
+    onError = Color.White,
 
-
-    )
-
+    outline = Color(0xFF78909C),
+    inverseOnSurface = Color(0xFFE0F2F1),
+    inverseSurface = Color(0xFF263238),
+)
 @Composable
 fun BaseRepoTheme(
     darkTheme: Boolean = false,

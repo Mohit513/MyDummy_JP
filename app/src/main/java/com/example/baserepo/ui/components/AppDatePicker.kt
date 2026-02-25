@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.baserepo.R
 import com.example.baserepo.ui.theme.Alto
 import com.example.baserepo.ui.theme.CuriousBlue
-import com.example.baserepo.ui.theme.PrimaryColor
+import com.example.baserepo.ui.theme.PrimaryBlue
 import com.example.baserepo.ui.theme.TextStyles
 import java.util.Calendar
 
@@ -59,12 +59,12 @@ fun AppDatePickerWithLabel(
             .fillMaxWidth()
             .padding(horizontal = 1.dp)
     ) {
-        Text(labelText, style = TextStyles.InterMediumS, color = PrimaryColor) //change it later
+        Text(labelText, style = TextStyles.InterMediumS, color = PrimaryBlue)
         Spacer(Modifier.height(8.dp))
 
         OutlinedTextField(
             value = selectedDate,
-            onValueChange = {}, // disable manual input
+            onValueChange = {},
             placeholder = {
                 Text(
                     hint,
@@ -78,7 +78,7 @@ fun AppDatePickerWithLabel(
             textStyle = TextStyles.InterMediumS,
             trailingIcon = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_launcher_background), //change it later
+                    painter = painterResource(R.drawable.ic_calender), //change it later
                     contentDescription = "Select date",
                     tint = CuriousBlue,
                     modifier = Modifier

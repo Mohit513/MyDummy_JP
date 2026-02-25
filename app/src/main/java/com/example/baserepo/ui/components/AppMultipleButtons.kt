@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.baserepo.ui.theme.PrimaryColor
+import com.example.baserepo.ui.theme.PrimaryBlue
 import com.example.baserepo.ui.theme.SilverChalice
 import com.example.baserepo.ui.theme.TextStyles.InterMediumS
 
@@ -59,7 +59,7 @@ fun MultipleButtons(
                 .height(50.dp),
             shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = PrimaryColor,
+                containerColor = PrimaryBlue,
                 contentColor = Color.White
             )
         ) {

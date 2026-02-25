@@ -10,8 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.example.baserepo.ui.theme.PrimaryColor
-import com.example.baserepo.ui.theme.SecondaryColor
+import com.example.baserepo.ui.theme.OnSurfaceLight
+import com.example.baserepo.ui.theme.PrimaryBlue
 
 
 @Composable
@@ -28,10 +28,10 @@ fun AppCommonButton(
             .height(50.dp),
         enabled = isButtonEnabled,
         colors = ButtonColors(
-            containerColor = PrimaryColor, //change it later
+            containerColor = PrimaryBlue, //change it later
             contentColor = Color.White,
             disabledContentColor = Color.White,
-            disabledContainerColor = SecondaryColor //change it
+            disabledContainerColor = OnSurfaceLight //change it
         ),
         shape = MaterialTheme.shapes.large
     ) { Text(buttonText) }
